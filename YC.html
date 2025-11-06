@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi esposhita 💌</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fbe4e6, #fdf1e5);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  /* corazones y besos flotando */
+  .floating {
+    position: fixed;
+    animation: floatUp 10s linear infinite;
+    opacity: 0.8;
+    z-index: 1;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(100vh) scale(0.6); opacity: 0.8; }
+    to { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+
+  .card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    padding: 30px;
+    max-width: 320px;
+    transition: opacity 1s ease;
+    position: relative;
+    z-index: 2;
+  }
+  .hidden { opacity: 0; pointer-events: none; position: absolute; }
+  .visible { opacity: 1; pointer-events: auto; }
+  .btn {
+    margin-top: 20px;
+    background: #f9c8d1;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 25px;
+    font-size: 15px;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .btn:hover { background: #f7a9b8; }
+</style>
+</head>
+<body>
+
+<!-- Corazones y besos flotantes -->
+<script>
+  const emojis = ['💋','💖','💘','💞','💕','❤️','💗'];
+  for (let i = 0; i < 35; i++) {
+    const el = document.createElement('div');
+    el.classList.add('floating');
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.animationDuration = (8 + Math.random()*5) + 's';
+    el.style.fontSize = (20 + Math.random()*25) + 'px';
+    el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    document.body.appendChild(el);
+  }
+</script>
+
+<!-- Pantallas -->
+<div class="card visible" id="screen1">
+  <p>🌸 <b>Buenos días, mi amor 💕</b></p>
+  <p>No sé si dormiste bien… pero ojalá te despiertes con una sonrisa,porque yo si, ya que te tengo en mi corazoncito y en mi vida❤️😍  .</p>
+  <button class="btn" onclick="nextScreen(1)">Toca aqui mamoy 💖</button>
+</div>
+
+<div class="card hidden" id="screen2">
+  <p>💫 <b>No sé qué tienes, eres una gran persona,hermosa😍,sexy🥵,el amor de mi vida💕, incluso sin verte logras ponerme a pensar en ti todo el día 😌</b></p>
+  <p>Y sí… me encantas más de lo que imaginas.</p>
+  <button class="btn" onclick="nextScreen(2)">Toca aqui mamoy 💞</button>
+</div>
+
+<div class="card hidden" id="screen3">
+  <p>🌷 <b>He notado que últimamente te has sentido un poco mal…</b></p>
+  <p>y no te imaginas cuánto me preocupa eso, amor.</p>
+  <button class="btn" onclick="nextScreen(3)">Toca aqui mamoy💕</button>
+</div>
+
+<div class="card hidden" id="screen4">
+  <p>☁️ <b>Quiero cuidarte, abrazarte, hacerte reir, hacerte sentir como una reina y que sientas todo mi amor 😊❤️</b></p>
+  <p>solo quiero que te mejores pronto 💖</p>
+  <button class="btn" onclick="nextScreen(4)">Toca aqui mamoy 💋</button>
+</div>
+
+<div class="card hidden" id="screen5">
+  <p>❤️ <b>Cierra los ojos un segundo… imagina que te abrazo 💕, te beso💋, te doy cariños🥰, Que me haces todito tuyo y yo te hago todita mia😏😏🥰 …</b></p>
+  <p>y que te susurro lo mucho que te amo💖.</p>
+  <p style="margin-top:20px;font-weight:bold;">Tu esposhito 💋</p>
+  <button class="btn" onclick="nextScreen(5)">Toca aqui mamoy 💋 💘</button>
+</div>
+
+<!-- PANTALLA FINAL -->
+<div class="card hidden final" id="screen6">
+  <!-- FOTO EN FORMA DE CORAZÓN (CAMBIA AQUI-VA-LA-FOTO.jpg POR TU IMAGEN) -->
+  <svg class="heart-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="heartClip">
+        <path d="M100 30
+                 C130 0 180 25 180 70
+                 C180 120 100 165 100 165
+                 C100 165 20 120 20 70
+                 C20 25 70 0 100 30 Z"/>
+      </clipPath>
+    </defs>
+    <image x="0" y="0" width="200" height="200" preserveAspectRatio="xMidYMid slice"
+           xlink:href="ESPOSITA.jpg" clip-path="url(#heartClip)"></image>
+  </svg>
+  <p style="font-weight:bold;font-size:20px;">💖 Te amo 💖</p>
+</div>
+
+<script>
+let current = 1;
+
+function nextScreen(n) {
+  document.getElementById(`screen${n}`).classList.remove('visible');
+  document.getElementById(`screen${n}`).classList.add('hidden');
+  document.getElementById(`screen${n+1}`).classList.remove('hidden');
+  document.getElementById(`screen${n+1}`).classList.add('visible');
+  
+  if(n+1 === 6) { createFloatingHeartsAndText(); }
+}
+
+function createFloatingHeartsAndText() {
+  const symbols = ["💖","❤️","💕","💞","💘","💓","Te amo","Te amo","Te amo"];
+  for (let i = 0; i < 25; i++) {
+    const el = document.createElement("div");
+    el.classList.add("floating");
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = 4 + Math.random() * 4 + "s";
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    document.getElementById("screen6").appendChild(el);
+  }
+}
+</script>
+
+</body>
+</html>
+
